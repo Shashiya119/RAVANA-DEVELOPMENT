@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Premium FiveM scripts, built for serious roleplay servers. Explore the Ravana Development store.">
+  <title>Ravana Development — FiveM Scripts</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0d;
+      --panel: #111114;
+      --panel-2: #17171b;
+      --line: rgba(255,255,255,.09);
+      --muted: #92929c;
+      --text: #f5f4f4;
+      --red: #ef343c;
+      --red-dark: #a71925;
+      --green: #67d6a0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 7%, rgba(128,18,30,.2), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .announcement {
+      padding: 9px 16px;
+      text-align: center;
+      background: #991b27;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .03em;
+    }
+    .announcement span { color: #ffc9cb; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11,11,13,.83);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; gap: 34px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255,75,82,.48);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f0444b, #9e1825);
+      box-shadow: 0 7px 24px rgba(239,52,60,.2);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -.08em;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .015em; }
+    .brand-name small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; margin-left: auto; }
+    .nav-links a { color: #b7b6bd; font-size: 13px; transition: color .2s; }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 43px;
+      padding: 0 17px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #17171b;
+      color: #f7f6f7;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .18s, border-color .18s, background .18s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.22); }
+    .btn-primary { border-color: transparent; background: linear-gradient(135deg, #f0444b, #c92231); box-shadow: 0 8px 26px rgba(204,31,45,.2); }
+    .btn-primary:hover { background: linear-gradient(135deg, #ff555b, #d32938); }
+    .btn-quiet { background: transparent; }
+    .cart-count {
+      display: grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 20px;
+      background: var(--red);
+      color: white;
+      font-size: 11px;
+      line-height: 1;
+    }
+    .hero { position: relative; overflow: hidden; padding: 88px 0 76px; }
+    .hero:before {
+      position: absolute;
+      top: 34px;
+      right: -120px;
+      width: 570px;
+      height: 570px;
+      border: 1px solid rgba(239,52,60,.09);
+      border-radius: 50%;
+      box-shadow: 0 0 0 70px rgba(239,52,60,.025), 0 0 0 140px rgba(239,52,60,.018);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #ff777d; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+    h1 { max-width: 640px; margin: 20px 0 18px; font-size: clamp(45px, 6vw, 75px); line-height: .99; letter-spacing: -.065em; }
+    h1 em { color: var(--red); font-style: normal; }
+    .hero-copy { max-width: 490px; margin: 0; color: #a5a4ad; font-size: 16px; line-height: 1.75; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .hero-buttons .btn { min-height: 49px; padding: 0 20px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 23px; margin-top: 35px; color: #aaa9b0; font-size: 11px; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .check { color: var(--green); font-weight: 900; }
+    .hero-art { position: relative; min-height: 365px; display: grid; place-items: center; }
+    .dashboard {
+      position: relative;
+      width: min(100%, 430px);
+      padding: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 19px;
+      background: linear-gradient(145deg, rgba(30,30,35,.95), rgba(15,15,18,.96));
+      box-shadow: 0 35px 100px rgba(0,0,0,.52), 0 0 70px rgba(176,23,36,.12);
+      transform: rotate(2deg);
+    }
+    .dash-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .dash-title { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 750; }
+    .dash-badge { padding: 4px 8px; border: 1px solid rgba(103,214,160,.2); border-radius: 20px; background: rgba(103,214,160,.08); color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .dash-label { margin-top: 18px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .dash-metric { display: flex; align-items: baseline; gap: 9px; margin-top: 3px; }
+    .dash-metric strong { font-size: 28px; letter-spacing: -.04em; }
+    .dash-metric span { color: var(--green); font-size: 10px; font-weight: 700; }
+    .chart { display: flex; align-items: end; gap: 8px; height: 110px; margin-top: 10px; padding: 12px 4px 0; border-bottom: 1px solid var(--line); }
+    .chart i { flex: 1; min-width: 8px; border-radius: 4px 4px 0 0; background: linear-gradient(0deg, #a81b29, #f34b52); opacity: .85; }
+    .chart i:nth-child(1) { height: 30%; }.chart i:nth-child(2) { height: 46%; }.chart i:nth-child(3) { height: 38%; }.chart i:nth-child(4) { height: 56%; }.chart i:nth-child(5) { height: 49%; }.chart i:nth-child(6) { height: 72%; }.chart i:nth-child(7) { height: 63%; }.chart i:nth-child(8) { height: 88%; }.chart i:nth-child(9) { height: 75%; }.chart i:nth-child(10) { height: 100%; }
+    .dash-bottom { display: flex; justify-content: space-between; padding-top: 12px; color: var(--muted); font-size: 10px; }
+    .float-card {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      background: rgba(24,24,28,.94);
+      box-shadow: 0 15px 40px rgba(0,0,0,.38);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .float-card.one { top: 42px; right: -10px; }
+    .float-card.two { bottom: 34px; left: -18px; }
+    .float-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: rgba(239,52,60,.15); color: #ff696f; font-size: 15px; }
+    .float-card small { display: block; color: var(--muted); font-size: 9px; font-weight: 500; }
+    .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.015); }
+    .stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); padding: 24px 0; }
+    .stat { text-align: center; border-right: 1px solid var(--line); }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font-size: 19px; letter-spacing: -.03em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    section.products { padding: 84px 0 86px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 29px; }
+    .section-kicker { color: #ff777d; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font-size: clamp(29px, 4vw, 42px); line-height: 1.1; letter-spacing: -.05em; }
+    .section-sub { max-width: 420px; margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .tools { display: flex; align-items: center; gap: 11px; }
+    .search { position: relative; }
+    .search input { width: 195px; height: 41px; padding: 0 13px 0 37px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: #131316; color: white; font-size: 12px; }
+    .search input:focus { border-color: rgba(239,52,60,.6); }
+    .search svg { position: absolute; top: 12px; left: 12px; color: #8d8c95; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+    .filter {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: transparent;
+      color: #aaa9b1;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 650;
+      transition: .18s;
+    }
+    .filter:hover, .filter.active { border-color: rgba(239,52,60,.45); background: rgba(239,52,60,.11); color: #ff777d; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .product {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(150deg, #151518, #101013);
+      transition: transform .2s, border-color .2s;
+    }
+    .product:hover { transform: translateY(-4px); border-color: rgba(239,52,60,.38); }
+    .product-visual { position: relative; display: grid; place-items: center; height: 176px; overflow: hidden; background: radial-gradient(ellipse at 50% 90%, rgba(217,29,44,.25), transparent 60%), #17171b; }
+    .product-visual:before, .product-visual:after { position: absolute; width: 180px; height: 180px; border: 1px solid rgba(255,255,255,.055); border-radius: 50%; content: ""; }
+    .product-visual:after { width: 130px; height: 130px; }
+    .visual-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid rgba(255,91,99,.3); border-radius: 22px; background: linear-gradient(145deg, rgba(239,52,60,.28), rgba(91,16,24,.4)); color: #ff777d; box-shadow: 0 10px 45px rgba(239,52,60,.16); }
+    .visual-icon svg { width: 34px; height: 34px; }
+    .product-badge { position: absolute; top: 13px; left: 13px; z-index: 2; padding: 5px 8px; border: 1px solid rgba(255,255,255,.09); border-radius: 6px; background: rgba(7,7,9,.65); color: #c5c4ca; font-size: 9px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .product-body { padding: 17px; }
+    .product-title-row { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .product h3 { margin: 0; font-size: 15px; letter-spacing: -.015em; }
+    .product p { min-height: 39px; margin: 8px 0 15px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .price { color: white; font-size: 16px; font-weight: 800; white-space: nowrap; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 13px; border-top: 1px solid var(--line); }
+    .product-meta { display: flex; align-items: center; gap: 6px; color: #a6a5ad; font-size: 10px; }
+    .product-meta .check { font-size: 12px; }
+    .add-btn { min-height: 35px; padding: 0 11px; border-radius: 8px; font-size: 11px; }
+    .empty { grid-column: 1 / -1; padding: 42px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; }
+    .why { padding: 0 0 86px; }
+    .why-card { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; padding: 32px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(110deg, rgba(113,20,30,.17), rgba(18,18,21,.75) 53%); }
+    .why-card h2 { max-width: 430px; font-size: 32px; }
+    .why-card p { max-width: 430px; color: var(--muted); font-size: 13px; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-content: center; }
+    .feature { display: flex; gap: 11px; align-items: start; }
+    .feature-mark { display: grid; place-items: center; flex: 0 0 29px; height: 29px; border: 1px solid rgba(239,52,60,.2); border-radius: 8px; background: rgba(239,52,60,.1); color: #ff777d; font-size: 12px; }
+    .feature strong { display: block; font-size: 11px; }
+    .feature small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; }
+    .footer-copy { color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; gap: 18px; color: #b7b6bd; font-size: 11px; }
+    .overlay { position: fixed; inset: 0; z-index: 10; visibility: hidden; background: rgba(0,0,0,.64); opacity: 0; transition: .22s; }
+    .overlay.open { visibility: visible; opacity: 1; }
+    .cart-panel { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; width: min(420px, 100%); height: 100%; padding: 23px; border-left: 1px solid var(--line); background: #111114; transform: translateX(100%); transition: transform .25s; }
+    .overlay.open .cart-panel { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { margin: 0; font-size: 21px; }
+    .icon-btn { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 9px; background: #1a1a1e; cursor: pointer; }
+    .cart-items { flex: 1; overflow: auto; padding: 10px 0; }
+    .cart-empty { padding: 46px 8px; color: var(--muted); text-align: center; font-size: 13px; }
+    .cart-item { display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-item strong { display: block; font-size: 12px; }
+    .cart-item small { color: var(--muted); font-size: 10px; }
+    .cart-item-side { text-align: right; white-space: nowrap; font-size: 12px; font-weight: 700; }
+    .remove-item { display: block; margin: 5px 0 0 auto; padding: 0; border: 0; background: none; color: #ff777d; cursor: pointer; font-size: 10px; }
+    .cart-summary { padding-top: 17px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 14px; font-weight: 800; }
+    .cart-summary .btn { width: 100%; }
+    .cart-note { margin: 11px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: center; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 20; padding: 12px 17px; border: 1px solid rgba(103,214,160,.24); border-radius: 10px; background: #14211b; color: #c4f4dc; box-shadow: 0 10px 32px rgba(0,0,0,.35); font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(9px); transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 850px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 26px; }
+      .hero { padding-top: 65px; }
+      .hero-art { min-height: 330px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 17px; }
+      .why-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      .nav { min-height: 66px; gap: 12px; }
+      .nav-links { display: none; }
+      .nav-actions { margin-left: auto; }
+      .nav-actions .btn-quiet { display: none; }
+      .nav-actions .btn { min-height: 39px; padding: 0 11px; }
+      .hero { padding: 55px 0 51px; }
+      .hero-inner { gap: 20px; }
+      h1 { font-size: clamp(44px, 13vw, 64px); }
+      .hero-copy { font-size: 14px; }
+      .hero-art { min-height: 290px; }
+      .dashboard { padding: 14px; }
+      .float-card.one { right: -4px; top: 12px; }
+      .float-card.two { left: -3px; bottom: 8px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); row-gap: 17px; }
+      .stat:nth-child(2) { border: 0; }
+      .stat strong { font-size: 17px; }
+      section.products { padding: 62px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .tools, .search, .search input { width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+      .product-visual { height: 165px; }
+      .why { padding-bottom: 60px; }
+      .why-card { padding: 23px; }
+      .why-card h2 { font-size: 28px; }
+      .features { grid-template-columns: 1fr; }
+      .footer-inner { align-items: start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Built for better roleplay. <span>Discover scripts made to perform.</span></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Ravana Development home">
+        <span class="brand-mark">R</span>
+        <span class="brand-name">RAVANA DEVELOPMENT<small>FiveM resources</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#store">Store</a>
+        <a href="#why-us">Why Ravana</a>
+        <a href="#support">Support</a>
+        <a href="https://discord.gg/c77Fry9VuN" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-quiet" href="#store">Browse scripts</a>
+        <button class="btn" id="open-cart" type="button" aria-label="Open shopping cart">
+          Cart <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span> The Ravana script store</div>
+          <h1>Build a server<br>they'll <em>remember.</em></h1>
+          <p class="hero-copy">Give your FiveM server its next upgrade. Explore polished, performance-minded scripts made for immersive roleplay.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#store">Explore the store <span aria-hidden="true">→</span></a>
+            <a class="btn" href="https://discord.gg/c77Fry9VuN" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="trust-row">
+            <span><b class="check">✓</b> Easy setup</span>
+            <span><b class="check">✓</b> Built for roleplay</span>
+            <span><b class="check">✓</b> Helpful support</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a server performance dashboard">
+          <div class="dashboard">
+            <div class="dash-top">
+              <div class="dash-title"><span class="brand-mark" style="width:28px;height:28px;border-radius:8px;font-size:12px">R</span> Ravana server overview</div>
+              <span class="dash-badge">● Systems online</span>
+            </div>
+            <div class="dash-label">Server performance</div>
+            <div class="dash-metric"><strong>Optimized</strong><span>Ready for roleplay</span></div>
+            <div class="chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="dash-bottom"><span>Reliable resources</span><span>Made for FiveM</span></div>
+          </div>
+          <div class="float-card one"><span class="float-icon">✦</span><span>Premium scripts<small>Crafted for your community</small></span></div>
+          <div class="float-card two"><span class="float-icon">✓</span><span>Ready to install<small>Clear setup documentation</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap stats-inner">
+        <div class="stat"><strong>FiveM ready</strong><span>Designed for your server</span></div>
+        <div class="stat"><strong>Easy setup</strong><span>Clear documentation</span></div>
+        <div class="stat"><strong>Secure files</strong><span>Protected downloads</span></div>
+        <div class="stat"><strong>Real support</strong><span>Here when you need us</span></div>
+      </div>
+    </div>
+
+    <section class="products" id="store">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">The collection</div>
+            <h2>Find your next upgrade.</h2>
+            <p class="section-sub">Purpose-built scripts to bring more depth, detail, and fun to your FiveM server.</p>
+          </div>
+          <div class="tools">
+            <label class="search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+              <input id="search" type="search" placeholder="Search scripts..." aria-label="Search scripts">
+            </label>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="filter active" type="button" data-filter="All">All scripts</button>
+          <button class="filter" type="button" data-filter="Roleplay">Roleplay</button>
+          <button class="filter" type="button" data-filter="Jobs">Jobs</button>
+          <button class="filter" type="button" data-filter="Utilities">Utilities</button>
+        </div>
+        <div class="grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="why" id="why-us">
+      <div class="wrap">
+        <div class="why-card">
+          <div>
+            <div class="section-kicker">Made with care</div>
+            <h2>More than a script. A better server experience.</h2>
+            <p>Every Ravana resource is designed to be straightforward to install and feel right at home in a serious roleplay community.</p>
+          </div>
+          <div class="features">
+            <div class="feature"><span class="feature-mark">✦</span><span><strong>Thoughtful design</strong><small>Clean interfaces that feel natural in-game.</small></span></div>
+            <div class="feature"><span class="feature-mark">⌘</span><span><strong>Simple installation</strong><small>Helpful setup notes get you moving.</small></span></div>
+            <div class="feature"><span class="feature-mark">↗</span><span><strong>Performance minded</strong><small>Built with a smooth server experience in mind.</small></span></div>
+            <div class="feature"><span class="feature-mark">♡</span><span><strong>Support that cares</strong><small>Help when you need a hand getting started.</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="support">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" style="width:34px;height:34px;border-radius:10px;font-size:14px">R</span>
+        <span class="brand-name">RAVANA DEVELOPMENT<small>FiveM resources</small></span>
+      </a>
+      <span class="footer-copy">© <span id="year"></span> Ravana Development. All rights reserved.</span>
+      <div class="footer-links"><a href="#store">Store</a><a href="#why-us">About</a><a href="#support">Support</a></div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-head"><h2 id="cart-title">Your cart</h2><button class="icon-btn" id="close-cart" type="button" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary">
+        <div class="cart-total"><span>Total</span><span id="cart-total">LKR 0</span></div>
+        <button class="btn btn-primary" id="checkout" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+        <p class="cart-note">Checkout and secure downloads need to be connected to your payment/store platform before launch.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: "core", name: "Ravana Core", category: "Utilities", price: 4500, badge: "Essential", description: "A flexible foundation with useful tools to keep your server running smoothly.", icon: "core" },
+      { id: "police", name: "Police MDT", category: "Roleplay", price: 6500, badge: "Popular", description: "Give your officers a streamlined way to manage reports and serve the city.", icon: "shield" },
+      { id: "mechanic", name: "Mechanic System", category: "Jobs", price: 5500, badge: "Job system", description: "Bring your mechanic role to life with service workflows and workshop tools.", icon: "wrench" },
+      { id: "housing", name: "Advanced Housing", category: "Roleplay", price: 7000, badge: "Immersive", description: "Create a more personal city with homes, access controls, and player storage.", icon: "home" },
+      { id: "dispatch", name: "Smart Dispatch", category: "Utilities", price: 5000, badge: "New", description: "Coordinate emergency services with clear alerts and a useful dispatch view.", icon: "radio" },
+      { id: "delivery", name: "Delivery Job", category: "Jobs", price: 4000, badge: "Job system", description: "Add a rewarding delivery role with routes and a satisfying progression loop.", icon: "box" }
+    ];
+    const iconPaths = {
+      core: '<path d="M12 3 4.5 7v10L12 21l7.5-4V7L12 3Z"/><path d="m4.8 7.2 7.2 4 7.2-4M12 11.2V21"/>',
+      shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+      wrench: '<path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-3-3 3.7-2.7Z"/>',
+      home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/>',
+      radio: '<rect x="4" y="7" width="16" height="14" rx="2"/><path d="m7 7 10-4M8 11h.01M12 11h.01M16 11h.01M8 16h8"/>',
+      box: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/>'
+    };
+    const cart = new Map();
+    let activeFilter = "All";
+    const grid = document.getElementById("product-grid");
+    const overlay = document.getElementById("cart-overlay");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function formatPrice(price) {
+      return "LKR " + new Intl.NumberFormat("en-LK").format(price);
+    }
+    function renderProducts() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const visible = products.filter(product =>
+        (activeFilter === "All" || product.category === activeFilter) &&
+        (product.name + " " + product.description + " " + product.category).toLowerCase().includes(query)
+      );
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty">No scripts found. Try another search or category.</div>';
+        return;
+      }
+      grid.innerHTML = visible.map(product => `
+        <article class="product">
+          <div class="product-visual">
+            <span class="product-badge">${product.badge}</span>
+            <span class="visual-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[product.icon]}</svg></span>
+          </div>
+          <div class="product-body">
+            <div class="product-title-row"><h3>${product.name}</h3><span class="price">${formatPrice(product.price)}</span></div>
+            <p>${product.description}</p>
+            <div class="product-foot"><span class="product-meta"><b class="check">✓</b> Digital download</span><button class="btn btn-primary add-btn" type="button" data-add="${product.id}">Add to cart</button></div>
+          </div>
+        </article>`).join("");
+    }
+    function renderCart() {
+      const count = Array.from(cart.values()).reduce((sum, quantity) => sum + quantity, 0);
+      const total = products.reduce((sum, product) => sum + product.price * (cart.get(product.id) || 0), 0);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = formatPrice(total);
+      const items = products.filter(product => cart.has(product.id));
+      document.getElementById("cart-items").innerHTML = items.length ? items.map(product => `
+        <div class="cart-item">
+          <div><strong>${product.name}</strong><small>Qty: ${cart.get(product.id)}</small></div>
+          <div class="cart-item-side">${formatPrice(product.price * cart.get(product.id))}<button class="remove-item" type="button" data-remove="${product.id}">Remove</button></div>
+        </div>`).join("") : '<div class="cart-empty">Your cart is empty.<br>Add a script to get started.</div>';
+    }
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+    function openCart() {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.getElementById("close-cart").focus();
+    }
+    function closeCart() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.getElementById("open-cart").focus();
+    }
+    document.getElementById("search").addEventListener("input", renderProducts);
+    document.querySelector(".filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter").forEach(filter => filter.classList.toggle("active", filter === button));
+      renderProducts();
+    });
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const product = products.find(item => item.id === button.dataset.add);
+      cart.set(product.id, (cart.get(product.id) || 0) + 1);
+      renderCart();
+      showToast(product.name + " added to your cart");
+    });
+    document.getElementById("cart-items").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove]");
+      if (!button) return;
+      cart.delete(button.dataset.remove);
+      renderCart();
+    });
+    document.getElementById("open-cart").addEventListener("click", openCart);
+    document.getElementById("close-cart").addEventListener("click", closeCart);
+    overlay.addEventListener("click", event => { if (event.target === overlay) closeCart(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && overlay.classList.contains("open")) closeCart(); });
+    document.getElementById("checkout").addEventListener("click", () => {
+      showToast(cart.size ? "Connect a payment provider to enable checkout." : "Your cart is empty.");
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
